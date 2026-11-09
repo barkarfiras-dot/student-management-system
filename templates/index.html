@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Student Management System{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="muted">Overview of the students, courses and grades stored in the system.</p>
+  </div>
+</section>
+
+<section class="stat-grid">
+  <article class="stat-card">
+    <span class="stat-label">Students</span>
+    <strong class="stat-value">{{ stats.students }}</strong>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Courses</span>
+    <strong class="stat-value">{{ stats.courses }}</strong>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Grades</span>
+    <strong class="stat-value">{{ stats.grades }}</strong>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Average / 20</span>
+    <strong class="stat-value">{{ stats.average if stats.average is not none else "—" }}</strong>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Quick actions</h2>
+  </div>
+  <div class="action-row">
+    <a class="btn btn-primary" href="/students/new">Register a student</a>
+    <a class="btn" href="/courses/new">Add a course</a>
+    <a class="btn" href="/grades/new">Enter a grade</a>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Latest students</h2>
+  </div>
+  {% if recent_students %}
+  <table class="table">
+    <thead>
+      <tr><th>Number</th><th>Name</th><th>Program</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for student in recent_students %}
+      <tr>
+        <td class="mono">{{ student.student_number }}</td>
+        <td>{{ student.first_name }} {{ student.last_name }}</td>
+        <td>{{ student.program }}</td>
+        <td class="right"><a class="link" href="/students/{{ student.id }}">Open</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No student has been registered yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
