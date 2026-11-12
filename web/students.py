@@ -34,8 +34,12 @@ def _read_form() -> dict:
     }
 
 
-def _validate(form: dict) -> list[str]:
-    """Return the list of validation errors for a submitted form."""
+def _validate(form: dict, student_id: int | None = None) -> list[str]:
+    """Return the list of validation errors for a submitted form.
+
+    ``student_id`` is set when an existing record is edited, so that the
+    record does not conflict with itself.
+    """
     errors: list[str] = []
 
     if not form["student_number"]:
@@ -59,6 +63,27 @@ def _validate(form: dict) -> list[str]:
 
     if form["program"] not in PROGRAMS:
         errors.append("Unknown program.")
+
+    if form["student_number"]:
+        duplicate = query(
+            """
+            SELECT id FROM students
+            WHERE student_number = ? AND (? IS NULL OR id <> ?)
+            """,
+            (form["student_number"], student_id, student_id),
+            one=True,
+        )
+        if duplicate:
+            errors.append(f"Student number {form['student_number']} is already used.")
+
+    if form["email"] and EMAIL_PATTERN.match(form["email"]):
+        duplicate = query(
+            "SELECT id FROM students WHERE email = ? AND (? IS NULL OR id <> ?)",
+            (form["email"], student_id, student_id),
+            one=True,
+        )
+        if duplicate:
+            errors.append(f"The e-mail {form['email']} is already used by another student.")
 
     return errors
 
