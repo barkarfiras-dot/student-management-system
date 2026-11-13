@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Students - Student Management System{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Students</h1>
+    <p class="muted">{{ students|length }} registered student{{ "" if students|length == 1 else "s" }}.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('students.create') }}">Register a student</a>
+</section>
+
+<section class="panel">
+  {% if students %}
+  <table class="table">
+    <thead>
+      <tr><th>Number</th><th>Name</th><th>Program</th><th>Year</th><th>E-mail</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <td class="mono">{{ student.student_number }}</td>
+        <td>{{ student.last_name }} {{ student.first_name }}</td>
+        <td>{{ student.program }}</td>
+        <td>{{ student.study_year }}</td>
+        <td class="muted">{{ student.email }}</td>
+        <td class="right"><a class="link" href="{{ url_for('students.detail', student_id=student.id) }}">Open</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No student has been registered yet. Use “Register a student” to create the first record.</p>
+  {% endif %}
+</section>
+{% endblock %}

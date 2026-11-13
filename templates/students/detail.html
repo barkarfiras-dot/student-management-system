@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.first_name }} {{ student.last_name }} - Student Management System{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>{{ student.first_name }} {{ student.last_name }}</h1>
+    <p class="muted">Student number <span class="mono">{{ student.student_number }}</span> &middot; registered on {{ student.created_at[:10] }}</p>
+  </div>
+  <a class="btn" href="{{ url_for('students.index') }}">Back to the list</a>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Personal information</h2></div>
+  <dl class="detail-grid">
+    <div><dt>Number</dt><dd class="mono">{{ student.student_number }}</dd></div>
+    <div><dt>E-mail</dt><dd>{{ student.email }}</dd></div>
+    <div><dt>Program</dt><dd>{{ student.program }}</dd></div>
+    <div><dt>Study year</dt><dd>Year {{ student.study_year }}</dd></div>
+  </dl>
+</section>
+{% endblock %}

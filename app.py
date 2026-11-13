@@ -13,6 +13,7 @@ from flask import Flask
 
 from db import database_exists, init_app as init_db_app, init_db
 from web.dashboard import bp as dashboard_bp
+from web.students import bp as students_bp
 
 
 def create_app(test_config: dict | None = None) -> Flask:
@@ -35,5 +36,6 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     # --- Feature blueprints (one per Product Backlog item) -----------------
     app.register_blueprint(dashboard_bp)
+    app.register_blueprint(students_bp)
 
     return app
