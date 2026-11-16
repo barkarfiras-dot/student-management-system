@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Courses - Student Management System{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Courses</h1>
+    <p class="muted">{{ courses|length }} course{{ "" if courses|length == 1 else "s" }} in the catalogue.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('courses.create') }}">Add a course</a>
+</section>
+
+<section class="panel">
+  {% if courses %}
+  <table class="table">
+    <thead>
+      <tr><th>Code</th><th>Title</th><th>Teacher</th><th>Credits</th><th>Semester</th><th>Grades</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for course in courses %}
+      <tr>
+        <td class="mono">{{ course.code }}</td>
+        <td>{{ course.title }}</td>
+        <td>{{ course.teacher }}</td>
+        <td>{{ course.credits }}</td>
+        <td><span class="badge">{{ course.semester }}</span></td>
+        <td>{{ course.grade_count }}</td>
+        <td class="right">
+          <form method="post" action="{{ url_for('courses.delete', course_id=course.id) }}"
+                onsubmit="return confirm('Delete {{ course.code }}?');">
+            <button class="btn btn-danger btn-small" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">The catalogue is empty. Add the first course.</p>
+  {% endif %}
+</section>
+{% endblock %}
