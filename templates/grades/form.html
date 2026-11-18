@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Enter a grade - Student Management System{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Enter a grade</h1>
+    <p class="muted">Scores are expressed out of 20.</p>
+  </div>
+  <a class="btn" href="{{ url_for('grades.index') }}">Back to the grades</a>
+</section>
+
+<section class="panel">
+  {% if not students or not courses %}
+  <p class="empty">
+    A grade needs at least one student and one course.
+    {% if not students %}<a href="{{ url_for('students.create') }}">Register a student</a>.{% endif %}
+    {% if not courses %}<a href="{{ url_for('courses.create') }}">Add a course</a>.{% endif %}
+  </p>
+  {% else %}
+  <form class="form" method="post" action="{{ url_for('grades.create') }}">
+    <div class="field">
+      <label for="student_id">Student *</label>
+      <select id="student_id" name="student_id" required>
+        <option value="">— select a student —</option>
+        {% for student in students %}
+        <option value="{{ student.id }}" {{ "selected" if grade.student_id == student.id|string else "" }}>
+          {{ student.last_name }} {{ student.first_name }} ({{ student.student_number }})
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="course_id">Course *</label>
+      <select id="course_id" name="course_id" required>
+        <option value="">— select a course —</option>
+        {% for course in courses %}
+        <option value="{{ course.id }}" {{ "selected" if grade.course_id == course.id|string else "" }}>
+          {{ course.code }} — {{ course.title }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="score">Score out of 20 *</label>
+        <input id="score" name="score" type="number" step="0.25" min="0" max="20"
+               value="{{ grade.score or '' }}" placeholder="14.5" required>
+        <span class="hint">Pass mark: 10 / 20.</span>
+      </div>
+      <div class="field">
+        <label for="semester">Semester *</label>
+        <select id="semester" name="semester">
+          {% for semester in semesters %}
+          <option value="{{ semester }}" {{ "selected" if grade.semester == semester else "" }}>{{ semester }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Save the grade</button>
+      <a class="btn" href="{{ url_for('grades.index') }}">Cancel</a>
+    </div>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}
