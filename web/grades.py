@@ -55,6 +55,24 @@ def _validate(form: dict) -> list[str]:
     if form["semester"] not in SEMESTERS:
         errors.append("Semester must be S1 or S2.")
 
+    if (
+        form["student_id"].isdigit()
+        and form["course_id"].isdigit()
+        and form["semester"] in SEMESTERS
+    ):
+        duplicate = query(
+            """
+            SELECT id FROM grades
+            WHERE student_id = ? AND course_id = ? AND semester = ?
+            """,
+            (int(form["student_id"]), int(form["course_id"]), form["semester"]),
+            one=True,
+        )
+        if duplicate:
+            errors.append(
+                "A grade already exists for this student, this course and this semester."
+            )
+
     return errors
 
 
