@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Grades - Student Management System{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Grades</h1>
+    <p class="muted">{{ grades|length }} grade{{ "" if grades|length == 1 else "s" }} recorded.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('grades.create') }}">Enter a grade</a>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Filter</h2>
+  </div>
+  <form class="search-bar" method="get" action="{{ url_for('grades.index') }}">
+    <div class="field">
+      <label for="course_id">Course</label>
+      <select id="course_id" name="course_id">
+        <option value="">All courses</option>
+        {% for course in courses %}
+        <option value="{{ course.id }}" {{ "selected" if selected_course == course.id|string else "" }}>
+          {{ course.code }} — {{ course.title }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn" type="submit">Apply</button>
+  </form>
+</section>
+
+<section class="panel">
+  {% if grades %}
+  <table class="table">
+    <thead>
+      <tr><th>Student</th><th>Number</th><th>Course</th><th>Semester</th><th>Score</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      {% for grade in grades %}
+      <tr>
+        <td><a class="link" href="{{ url_for('students.detail', student_id=grade.student_id) }}">{{ grade.last_name }} {{ grade.first_name }}</a></td>
+        <td class="mono">{{ grade.student_number }}</td>
+        <td>{{ grade.course_code }} — {{ grade.course_title }}</td>
+        <td><span class="badge">{{ grade.semester }}</span></td>
+        <td><strong>{{ "%.2f"|format(grade.score) }}</strong> / 20</td>
+        <td>
+          {% if grade.score >= 10 %}
+          <span class="badge badge-good">Pass</span>
+          {% else %}
+          <span class="badge badge-bad">Fail</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No grade recorded yet. Use “Enter a grade”.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,137 @@
+"""US03 - Enter grades for a student and a course."""
+
+from __future__ import annotations
+
+from flask import Blueprint, flash, redirect, render_template, request, url_for
+
+from db import execute, query
+
+bp = Blueprint("grades", __name__, url_prefix="/grades")
+
+SEMESTERS = ("S1", "S2")
+
+
+def _students() -> list:
+    return query(
+        "SELECT id, student_number, first_name, last_name FROM students "
+        "ORDER BY last_name COLLATE NOCASE, first_name COLLATE NOCASE"
+    )
+
+
+def _courses() -> list:
+    return query("SELECT id, code, title FROM courses ORDER BY code")
+
+
+def _read_form() -> dict:
+    return {
+        "student_id": request.form.get("student_id", "").strip(),
+        "course_id": request.form.get("course_id", "").strip(),
+        "score": request.form.get("score", "").strip().replace(",", "."),
+        "semester": request.form.get("semester", "S1").strip(),
+    }
+
+
+def _validate(form: dict) -> list[str]:
+    errors: list[str] = []
+
+    if not form["student_id"]:
+        errors.append("Please select a student.")
+    elif query("SELECT id FROM students WHERE id = ?", (form["student_id"],), one=True) is None:
+        errors.append("The selected student does not exist.")
+
+    if not form["course_id"]:
+        errors.append("Please select a course.")
+    elif query("SELECT id FROM courses WHERE id = ?", (form["course_id"],), one=True) is None:
+        errors.append("The selected course does not exist.")
+
+    try:
+        score = float(form["score"])
+    except ValueError:
+        errors.append("The score must be a number between 0 and 20.")
+    else:
+        if not 0 <= score <= 20:
+            errors.append("The score must be between 0 and 20.")
+
+    if form["semester"] not in SEMESTERS:
+        errors.append("Semester must be S1 or S2.")
+
+    if (
+        form["student_id"].isdigit()
+        and form["course_id"].isdigit()
+        and form["semester"] in SEMESTERS
+    ):
+        duplicate = query(
+            """
+            SELECT id FROM grades
+            WHERE student_id = ? AND course_id = ? AND semester = ?
+            """,
+            (int(form["student_id"]), int(form["course_id"]), form["semester"]),
+            one=True,
+        )
+        if duplicate:
+            errors.append(
+                "A grade already exists for this student, this course and this semester."
+            )
+
+    return errors
+
+
+def _render_form(form: dict):
+    return render_template(
+        "grades/form.html",
+        grade=form,
+        students=_students(),
+        courses=_courses(),
+        semesters=SEMESTERS,
+    )
+
+
+@bp.get("")
+def index():
+    course_id = request.args.get("course_id", "").strip()
+    sql = """
+        SELECT g.id, g.score, g.semester, g.created_at,
+               s.id AS student_id, s.student_number,
+               s.first_name, s.last_name,
+               c.code AS course_code, c.title AS course_title, c.credits
+        FROM grades AS g
+        JOIN students AS s ON s.id = g.student_id
+        JOIN courses  AS c ON c.id = g.course_id
+    """
+    args: tuple = ()
+    if course_id.isdigit():
+        sql += " WHERE g.course_id = ?"
+        args = (course_id,)
+    sql += " ORDER BY s.last_name COLLATE NOCASE, s.first_name, c.code"
+
+    return render_template(
+        "grades/list.html",
+        grades=query(sql, args),
+        courses=_courses(),
+        selected_course=course_id,
+    )
+
+
+@bp.route("/new", methods=("GET", "POST"))
+def create():
+    if request.method == "POST":
+        form = _read_form()
+        errors = _validate(form)
+        if errors:
+            for error in errors:
+                flash(error, "error")
+            return _render_form(form)
+
+        execute(
+            "INSERT INTO grades (student_id, course_id, score, semester) VALUES (?, ?, ?, ?)",
+            (
+                int(form["student_id"]),
+                int(form["course_id"]),
+                float(form["score"]),
+                form["semester"],
+            ),
+        )
+        flash("Grade recorded.", "success")
+        return redirect(url_for("grades.index"))
+
+    return _render_form({"semester": "S1"})
