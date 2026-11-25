@@ -141,3 +141,56 @@ def detail(student_id: int):
         flash("This student does not exist.", "warning")
         return redirect(url_for("students.index"))
     return render_template("students/detail.html", student=student)
+
+
+@bp.route("/<int:student_id>/edit", methods=("GET", "POST"))
+def edit(student_id: int):
+    student = query("SELECT * FROM students WHERE id = ?", (student_id,), one=True)
+    if student is None:
+        flash("This student does not exist.", "warning")
+        return redirect(url_for("students.index"))
+
+    if request.method == "POST":
+        form = _read_form()
+        errors = _validate(form, student_id)
+        if errors:
+            for error in errors:
+                flash(error, "error")
+            return render_template(
+                "students/form.html",
+                student=form,
+                programs=PROGRAMS,
+                mode="edit",
+                student_id=student_id,
+            )
+
+        execute(
+            """
+            UPDATE students
+            SET student_number = ?, first_name = ?, last_name = ?,
+                email = ?, program = ?, study_year = ?
+            WHERE id = ?
+            """,
+            (
+                form["student_number"],
+                form["first_name"],
+                form["last_name"],
+                form["email"],
+                form["program"],
+                int(form["study_year"]),
+                student_id,
+            ),
+        )
+        flash(
+            f"Student {form['first_name']} {form['last_name']} updated.",
+            "success",
+        )
+        return redirect(url_for("students.detail", student_id=student_id))
+
+    return render_template(
+        "students/form.html",
+        student=student,
+        programs=PROGRAMS,
+        mode="edit",
+        student_id=student_id,
+    )
