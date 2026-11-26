@@ -66,3 +66,49 @@ def test_study_year_must_be_between_1_and_5(client):
 def test_unknown_student_redirects_to_the_list(client):
     response = client.get("/students/42", follow_redirects=True)
     assert b"This student does not exist" in response.data
+
+
+# --- US02: modify student information -----------------------------------
+
+
+def test_edit_form_is_prefilled(client):
+    register(client)
+    response = client.get("/students/1/edit")
+    assert response.status_code == 200
+    assert b'value="Amina"' in response.data
+    assert b'value="2026001"' in response.data
+
+
+def test_modify_student_information(client):
+    register(client)
+    response = client.post(
+        "/students/1/edit",
+        data=dict(VALID, first_name="Amel", email="amel.benali@univ-biskra.dz"),
+        follow_redirects=True,
+    )
+    assert b"updated" in response.data
+    assert b"Amel" in response.data
+    assert b"amel.benali@univ-biskra.dz" in response.data
+
+
+def test_update_cannot_steal_another_students_number(client):
+    register(client)
+    register(
+        client,
+        student_number="2026002",
+        email="yacine@univ-biskra.dz",
+        first_name="Yacine",
+        last_name="Haddad",
+    )
+    response = client.post(
+        "/students/1/edit",
+        data=dict(VALID, student_number="2026002"),
+        follow_redirects=True,
+    )
+    assert b"is already used" in response.data
+    assert b"2026001" in client.get("/students").data
+
+
+def test_editing_an_unknown_student_redirects(client):
+    response = client.get("/students/99/edit", follow_redirects=True)
+    assert b"This student does not exist" in response.data
