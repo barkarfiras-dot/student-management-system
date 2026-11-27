@@ -12,7 +12,8 @@
 </section>
 
 <section class="panel">
-  <form class="form" method="post" action="{{ url_for('students.create') }}">
+  <form class="form" method="post"
+        action="{{ url_for('students.edit', student_id=student_id) if mode == 'edit' else url_for('students.create') }}">
     <div class="form-row">
       <div class="field">
         <label for="student_number">Student number *</label>
