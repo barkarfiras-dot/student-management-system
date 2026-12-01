@@ -9,6 +9,7 @@
     <p class="muted">Student number <span class="mono">{{ student.student_number }}</span> &middot; registered on {{ student.created_at[:10] }}</p>
   </div>
   <div>
+    <a class="btn" href="{{ url_for('grades.report', student_id=student.id) }}">Grade report</a>
     <a class="btn btn-primary" href="{{ url_for('students.edit', student_id=student.id) }}">Modify</a>
     <a class="btn" href="{{ url_for('students.index') }}">Back to the list</a>
   </div>
