@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Grade report - Student Management System{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Grade report</h1>
+    <p class="muted">Select a student to display all recorded results.</p>
+  </div>
+  <a class="btn" href="{{ url_for('grades.index') }}">All grades</a>
+</section>
+
+<section class="panel">
+  <form class="search-bar" method="get" action="{{ url_for('grades.report') }}">
+    <div class="field">
+      <label for="student_id">Student</label>
+      <select id="student_id" name="student_id">
+        <option value="">— select a student —</option>
+        {% for item in students %}
+        <option value="{{ item.id }}" {{ "selected" if selected_student == item.id|string else "" }}>
+          {{ item.last_name }} {{ item.first_name }} ({{ item.student_number }})
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-primary" type="submit">Show the report</button>
+  </form>
+</section>
+
+{% if student %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ student.first_name }} {{ student.last_name }} — <span class="mono">{{ student.student_number }}</span></h2>
+    <a class="link" href="{{ url_for('students.detail', student_id=student.id) }}">Student file</a>
+  </div>
+
+  {% if rows %}
+  <table class="table">
+    <thead>
+      <tr><th>Code</th><th>Course</th><th>Teacher</th><th>Credits</th><th>Semester</th><th>Score</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td class="mono">{{ row.code }}</td>
+        <td>{{ row.title }}</td>
+        <td>{{ row.teacher }}</td>
+        <td>{{ row.credits }}</td>
+        <td><span class="badge">{{ row.semester }}</span></td>
+        <td><strong>{{ "%.2f"|format(row.score) }}</strong> / 20</td>
+        <td>
+          {% if row.score >= 10 %}
+          <span class="badge badge-good">Pass</span>
+          {% else %}
+          <span class="badge badge-bad">Fail</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No grade has been recorded for this student yet.</p>
+  {% endif %}
+</section>
+
+{% if summary %}
+<section class="stat-grid">
+  <article class="stat-card">
+    <span class="stat-label">Weighted average</span>
+    <strong class="stat-value">{{ "%.2f"|format(summary.average) }}<small> / 20</small></strong>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Grades</span>
+    <strong class="stat-value">{{ summary.count }}</strong>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Credits earned</span>
+    <strong class="stat-value">{{ summary.earned }}<small> / {{ summary.credits }}</small></strong>
+  </article>
+</section>
+{% endif %}
+{% elif not students %}
+<section class="panel">
+  <p class="empty">No student is registered yet. <a href="{{ url_for('students.create') }}">Register the first student</a>.</p>
+</section>
+{% endif %}
+{% endblock %}

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from db import execute
+from db import execute, query
 
 STUDENT = {
     "student_number": "2026001",
@@ -25,7 +25,6 @@ def prepare(client, app):
     """Register one student and one course, return their ids."""
     client.post("/students/new", data=STUDENT, follow_redirects=True)
     client.post("/courses/new", data=COURSE, follow_redirects=True)
-    from db import query
 
     with app.app_context():
         student_id = query("SELECT id FROM students", one=True)["id"]
@@ -100,3 +99,44 @@ def test_grade_can_be_filtered_by_course(client, app):
     assert response.status_code == 200
     assert b"1 grade recorded" in response.data
     assert b"14.00" in response.data
+
+
+# --- US04: grade report -------------------------------------------------
+
+
+def test_report_asks_for_a_student(client):
+    response = client.get("/grades/report")
+    assert response.status_code == 200
+    assert b"select a student" in response.data.lower()
+
+
+def test_report_shows_weighted_average_and_credits(client, app):
+    student_id, course_id = prepare(client, app)
+    client.post(
+        "/courses/new",
+        data={"code": "GL302", "title": "Architecture", "credits": "5",
+              "teacher": "Dr. S. Brahimi", "semester": "S1"},
+        follow_redirects=True,
+    )
+    with app.app_context():
+        other_id = query("SELECT id FROM courses WHERE code = 'GL302'", one=True)["id"]
+    add_grade(client, student_id, course_id, "16")
+    add_grade(client, student_id, other_id, "10")
+
+    response = client.get(f"/grades/report?student_id={student_id}")
+    assert response.status_code == 200
+    # (16 * 4 + 10 * 5) / 9 = 12.67 ; all credits earned
+    assert b"12.67" in response.data
+    assert b"9" in response.data
+    assert response.data.count(b"Pass") == 2
+
+
+def test_report_of_a_student_without_grades(client, app):
+    student_id, _ = prepare(client, app)
+    response = client.get(f"/grades/report?student_id={student_id}")
+    assert b"No grade has been recorded for this student" in response.data
+
+
+def test_report_of_an_unknown_student(client):
+    response = client.get("/grades/report?student_id=999", follow_redirects=True)
+    assert b"This student does not exist" in response.data

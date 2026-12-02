@@ -135,3 +135,48 @@ def create():
         return redirect(url_for("grades.index"))
 
     return _render_form({"semester": "S1"})
+
+
+@bp.get("/report")
+def report():
+    """US04 - full grade report of one student, with weighted average."""
+    student_id = request.args.get("student_id", "").strip()
+    students = _students()
+    student = None
+    rows: list = []
+    summary = None
+
+    if student_id.isdigit():
+        student = query("SELECT * FROM students WHERE id = ?", (int(student_id),), one=True)
+        if student is None:
+            flash("This student does not exist.", "warning")
+        else:
+            rows = query(
+                """
+                SELECT g.score, g.semester, c.code, c.title, c.credits, c.teacher
+                FROM grades AS g
+                JOIN courses AS c ON c.id = g.course_id
+                WHERE g.student_id = ?
+                ORDER BY g.semester, c.code
+                """,
+                (student["id"],),
+            )
+            if rows:
+                total_credits = sum(row["credits"] for row in rows)
+                summary = {
+                    "count": len(rows),
+                    "credits": total_credits,
+                    "earned": sum(row["credits"] for row in rows if row["score"] >= 10),
+                    "average": round(
+                        sum(row["score"] * row["credits"] for row in rows) / total_credits, 2
+                    ),
+                }
+
+    return render_template(
+        "grades/report.html",
+        students=students,
+        student=student,
+        selected_student=student_id,
+        rows=rows,
+        summary=summary,
+    )
