@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Search - Student Management System{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Search a student</h1>
+    <p class="muted">Student number, first name, last name or e-mail — full or partial.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <form class="search-bar" method="get" action="{{ url_for('search.results') }}">
+    <div class="field">
+      <label for="q">Search</label>
+      <input id="q" name="q" value="{{ term }}" placeholder="benali, 2026, @univ-biskra.dz"
+             autocomplete="off" autofocus>
+    </div>
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+</section>
+
+{% if not searched %}
+<section class="panel">
+  <p class="empty">
+    Type at least {{ min_length }} characters to search.
+    {% if term %}“{{ term }}” is too short.{% endif %}
+  </p>
+</section>
+{% elif students %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ students|length }} result{{ "" if students|length == 1 else "s" }} for “{{ term }}”</h2>
+  </div>
+  <table class="table">
+    <thead>
+      <tr><th>Number</th><th>Name</th><th>Program</th><th>Year</th><th>E-mail</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <td class="mono">{{ student.student_number }}</td>
+        <td>{{ student.last_name }} {{ student.first_name }}</td>
+        <td>{{ student.program }}</td>
+        <td>{{ student.study_year }}</td>
+        <td class="muted">{{ student.email }}</td>
+        <td class="right"><a class="link" href="{{ url_for('students.detail', student_id=student.id) }}">Open</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% else %}
+<section class="panel">
+  <p class="empty">No student matches “{{ term }}”. Try a partial name or the student number.</p>
+</section>
+{% endif %}
+{% endblock %}

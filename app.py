@@ -15,6 +15,7 @@ from db import database_exists, init_app as init_db_app, init_db
 from web.dashboard import bp as dashboard_bp
 from web.courses import bp as courses_bp
 from web.grades import bp as grades_bp
+from web.search import bp as search_bp
 from web.students import bp as students_bp
 
 
@@ -41,5 +42,6 @@ def create_app(test_config: dict | None = None) -> Flask:
     app.register_blueprint(students_bp)
     app.register_blueprint(courses_bp)
     app.register_blueprint(grades_bp)
+    app.register_blueprint(search_bp)
 
     return app
