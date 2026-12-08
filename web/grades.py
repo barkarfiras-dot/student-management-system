@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+import csv
+import io
+
+from flask import Blueprint, Response, flash, redirect, render_template, request, url_for
 
 from db import execute, query
 
@@ -179,4 +182,59 @@ def report():
         selected_student=student_id,
         rows=rows,
         summary=summary,
+    )
+
+
+@bp.get("/report.csv")
+def report_csv():
+    """US07 - export the grade report of one student as a CSV file."""
+    student_id = request.args.get("student_id", "").strip()
+    if not student_id.isdigit():
+        flash("Select a student before downloading the report.", "warning")
+        return redirect(url_for("grades.report"))
+
+    student = query("SELECT * FROM students WHERE id = ?", (int(student_id),), one=True)
+    if student is None:
+        flash("This student does not exist.", "warning")
+        return redirect(url_for("grades.report"))
+
+    rows = query(
+        """
+        SELECT g.score, g.semester, c.code, c.title, c.credits
+        FROM grades AS g
+        JOIN courses AS c ON c.id = g.course_id
+        WHERE g.student_id = ?
+        ORDER BY g.semester, c.code
+        """,
+        (student["id"],),
+    )
+
+    buffer = io.StringIO()
+    buffer.write("\ufeff")  # UTF-8 BOM so that Excel shows accents correctly
+    writer = csv.writer(buffer)
+    writer.writerow(["Code", "Title", "Credits", "Semester", "Score", "Result"])
+    for row in rows:
+        writer.writerow(
+            [
+                row["code"],
+                row["title"],
+                row["credits"],
+                row["semester"],
+                f"{row['score']:.2f}",
+                "Pass" if row["score"] >= 10 else "Fail",
+            ]
+        )
+
+    if rows:
+        credits = sum(row["credits"] for row in rows)
+        average = sum(row["score"] * row["credits"] for row in rows) / credits
+        writer.writerow([])
+        writer.writerow(["Weighted average", f"{average:.2f}"])
+        writer.writerow(["Credits earned", sum(r["credits"] for r in rows if r["score"] >= 10)])
+
+    filename = f"grades-{student['student_number']}.csv"
+    return Response(
+        buffer.getvalue(),
+        mimetype="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )

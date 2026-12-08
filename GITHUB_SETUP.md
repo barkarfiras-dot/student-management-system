@@ -111,7 +111,7 @@ git push -u origin feature/grades-csv-export
 ```powershell
 git checkout main
 git pull
-python -m pytest -q        # 39 tests
+python -m pytest -q        # 40 tests
 ```
 
 You now have a genuine reviewed Pull Request, visible in the GitHub UI, with a
