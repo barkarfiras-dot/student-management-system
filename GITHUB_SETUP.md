@@ -44,13 +44,13 @@ git filter-repo --mailmap .mailmap
 1. <https://github.com/new>
 2. Name: **student-management-system** · Visibility: Public (or Private + invite
    the teacher) · **do not** add a README, `.gitignore` or licence.
-3. Copy the URL, for example `https://github.com/<account>/student-management-system.git`.
+3. Copy the URL, for example `https://github.com/barkarfiras-dot/student-management-system.git`.
 
 ## 3. Push the whole history (2 min)
 
 ```powershell
 cd C:\Users\tassili\Documents\EX8
-git remote add origin https://github.com/<account>/student-management-system.git
+git remote add origin https://github.com/barkarfiras-dot/student-management-system.git
 git push -u origin main
 git push --all origin          # the nine work branches
 git push --tags origin         # v0.1.0-sprint1 and v1.0.0
@@ -97,7 +97,7 @@ The **live** PR is therefore the branch that is deliberately left unmerged.
 git push -u origin feature/grades-csv-export
 ```
 
-1. Open `https://github.com/<account>/student-management-system` →
+1. Open `https://github.com/barkarfiras-dot/student-management-system` →
    **Compare & pull request** (the banner appears after the push).
 2. Title: `feat(grades): export a grade report to CSV (US07)`
 3. Base `main` ← compare `feature/grades-csv-export`. The description is already
@@ -148,5 +148,5 @@ On the repository home page, **About** (gear icon):
 After pushing, replace the placeholder in `README.md`:
 
 ```markdown
-**GitHub repository:** https://github.com/<account>/student-management-system
+**GitHub repository:** https://github.com/barkarfiras-dot/student-management-system
 ```
