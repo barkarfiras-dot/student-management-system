@@ -92,7 +92,7 @@ main
 - `type` ∈ `feat`, `fix`, `test`, `docs`, `chore`, which makes the history
   readable and filterable (`git log --oneline --grep="feat(students)"`).
 - Tests are committed with — or immediately after — the feature, never "later".
-- 29 feature/documentation commits on top of 9 merge commits: the history of a
+- 30 feature/documentation commits on top of 9 merge commits: the history of a
   two-week project, not a single dump.
 
 **Technical choices that served the process**
@@ -184,7 +184,7 @@ repository can be audited story by story.
 | Story points | 29 committed (18 + 11) · 34 delivered with US07 |
 | Sprints | 2 two-week sprints, goals met |
 | Branches | 9 work branches + `main` |
-| Commits | 29 feature/documentation + 9 merges (38 total) |
+| Commits | 30 feature/documentation + 9 merges (39 total) |
 | Pull Requests | 9 merged (8 sprint records + GitHub PR #1) |
 | Automated tests | 40, all green (`pytest`, also on GitHub Actions) |
 | Releases | `v0.1.0-sprint1`, `v1.0.0` |
@@ -230,3 +230,33 @@ git merge --no-ff feature/student-search    # keep the sprint structure
 git tag -a v1.0.0 -m "Sprint 2 increment"   # mark the accepted increment
 python -m pytest -q                         # Definition of Done check
 ```
+
+## Appendix B — Deliverables and where to verify them
+
+| # | Deliverable | Status | Evidence |
+| - | ----------- | ------ | -------- |
+| 1 | ClickUp project | Rebuildable | `clickup/backlog-import.csv` (13 tasks) + `docs/05-clickup-setup.md` |
+| 2 | ≥ 6 user stories | 7 delivered | `docs/02-user-stories.md` (US01 → US07, acceptance criteria) |
+| 3 | Scrum roles | Assigned | `docs/04-scrum-roles.md` |
+| 4 | GitHub repository | Public | <https://github.com/barkarfiras-dot/student-management-system> |
+| 5 | ≥ 3 meaningful commits | 39 | 30 typed + 9 merge commits (`git log --oneline`) |
+| 6 | ≥ 2 branches | 10 | `main` + 9 work branches (`git branch -a`) |
+| 7 | ≥ 1 Pull Request | PR #1 merged | <https://github.com/barkarfiras-dot/student-management-system/pull/1> |
+| 8 | Sprint demonstration | Script + screenshots | `docs/08-demonstration.md`, `docs/screenshots/` (9 images) |
+| 9 | Integration report | This document | `docs/07-integration-report.md` / `.pdf` |
+| 10 | Working application | Flask + SQLite | `python run.py` → <http://127.0.0.1:5000> |
+
+**Verification performed on 14 December 2026**
+
+```text
+python -m pytest -q                      40 passed
+git rev-list --count HEAD                39  (30 typed + 9 merges)
+git ls-remote --heads origin             10
+GET /  ·  GET /students                  200
+GET /grades/report.csv?student_id=1      200
+GET /search?q=ben                        200
+```
+
+**ClickUp.** The board is rebuilt exactly from `clickup/backlog-import.csv` and
+`docs/05-clickup-setup.md` (space, lists, statuses, fields, 13 tasks).
+

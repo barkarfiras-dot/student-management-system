@@ -136,7 +136,7 @@ Open in advance:
 
 ### 7:45 — Close (15 s)
 
-> "Thirty-eight commits, nine Pull Requests, forty passing tests, seven stories
+> "Thirty-nine commits, nine Pull Requests, forty passing tests, seven stories
 > delivered. The Sprint goal is met, and everything I claimed in this
 > demonstration can be checked in the repository."
 

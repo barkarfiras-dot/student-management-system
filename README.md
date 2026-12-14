@@ -96,7 +96,7 @@ one Pull Request per story with almost no merge conflict.
 | [`docs/04-scrum-roles.md`](docs/04-scrum-roles.md) | Product Owner, Scrum Master, Developer |
 | [`docs/05-clickup-setup.md`](docs/05-clickup-setup.md) | ClickUp workspace, statuses, custom fields, import |
 | [`docs/06-sprint-simulation.md`](docs/06-sprint-simulation.md) | Planning, Daily Scrums, Reviews, Retrospectives |
-| [`docs/07-integration-report.md`](docs/07-integration-report.md) | **Report:** how Scrum, ClickUp, Git and GitHub were integrated |
+| [`docs/07-integration-report.md`](docs/07-integration-report.md) | **Report:** how Scrum, ClickUp, Git and GitHub were integrated — also as [PDF](docs/07-integration-report.pdf) |
 | [`docs/08-demonstration.md`](docs/08-demonstration.md) | 8-minute demonstration script |
 | [`docs/pull-requests/`](docs/pull-requests/) | Description and review thread of PR #1 → #9 |
 | [`clickup/backlog-import.csv`](clickup/backlog-import.csv) | Importable ClickUp backlog + ceremonies |
@@ -128,7 +128,7 @@ main
  └── feature/grades-csv-export   → GitHub PR #1 (US07, merged)
 ```
 
-- 29 typed commits (`feat`, `fix`, `test`, `docs`, `chore`, `ci`) + 9 merge commits (38 in total).
+- 30 typed commits (`feat`, `fix`, `test`, `docs`, `chore`, `ci`) + 9 merge commits (39 in total).
 - Every merge uses `--no-ff` and references its Pull Request, so
   `git log --merges --oneline` lists the accepted increments.
 - `.gitignore` keeps the database, the virtual environment and caches out of the
@@ -142,7 +142,7 @@ main
 | 2 | ≥ 6 user stories | 7, with acceptance criteria |
 | 3 | Scrum role assignment | `docs/04` |
 | 4 | GitHub repository link | see top of this file |
-| 5 | ≥ 3 meaningful commits | 29 typed + 9 merges (38 in total) |
+| 5 | ≥ 3 meaningful commits | 30 typed + 9 merges (39 in total) |
 | 6 | ≥ 2 branches | 10: `main` + 9 work branches |
 | 7 | ≥ 1 Pull Request | 9 merged: 8 documented sprint PRs + GitHub PR #1 (US07, CI green) |
 | 8 | Sprint demonstration | `docs/08` + `docs/screenshots/` |

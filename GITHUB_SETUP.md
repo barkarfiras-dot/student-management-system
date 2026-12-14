@@ -146,7 +146,7 @@ On the repository home page, **About** (gear icon):
 | 2 | ≥ 6 user stories | `docs/02-user-stories.md` (6 sprint stories + US07) |
 | 3 | Scrum roles | `docs/04-scrum-roles.md` |
 | 4 | GitHub repository link | this page, section 2 → paste the URL in the submission and in the README |
-| 5 | ≥ 3 meaningful commits | 29 typed commits + 9 merge commits (`git log --oneline`) |
+| 5 | ≥ 3 meaningful commits | 30 typed commits + 9 merge commits (`git log --oneline`) |
 | 6 | ≥ 2 branches | 10 branches: `main` + 9 work branches (see section 3) |
 | 7 | ≥ 1 Pull Request | GitHub PR #1 merged (CI green) + 8 sprint records in `docs/pull-requests/` |
 | 8 | Sprint demonstration | `docs/08-demonstration.md` + `docs/screenshots/` |
