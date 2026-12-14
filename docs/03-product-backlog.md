@@ -17,6 +17,12 @@ a sprint when it satisfies the *Definition of Ready*.
 
 **Total effort:** 29 story points — **Sprint 1:** 18 points · **Sprint 2:** 11 points.
 
+> **Raised after Sprint 2.** At the Sprint Review the Product Owner asked for a
+> CSV export of a grade report. It became **US07** (Medium, 5 points), added to
+> the top of the backlog for Sprint 3 and delivered as GitHub pull request #1
+> (merged 14/12/2026, CI green). The two sprint commitments above stay at 29
+> points; with US07 the delivered effort is **34 points**.
+
 > The backlog order is *not* the development order: Sprint 1 deliberately starts
 > with the two stories that create data (students, grades) because every other
 > feature depends on them.

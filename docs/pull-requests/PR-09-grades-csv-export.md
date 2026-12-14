@@ -1,19 +1,20 @@
-# PR #09 — US07 Export a grade report to CSV (**open**)
+# PR #09 — US07 Export a grade report to CSV (merged)
 
 | | |
 | --- | --- |
 | **Branch** | `feature/grades-csv-export` → `main` |
 | **Author** | Student C (Developer) |
-| **Reviewer** | not assigned yet |
+| **Reviewer** | not assigned (solo demonstration of the workflow) |
 | **Opened** | 8 December 2026 |
-| **Status** | **Open** — waiting for review, first candidate of Sprint 3 |
+| **Status** | **Merged** — GitHub pull request **#1**, 14/12/2026, CI green (40 tests), merge commit `0199d02` |
 
 ## Origin
 
 This item comes from the Sprint 2 Retrospective and from the Product Owner's
 feedback at the Sprint Review: *"give me the report as a file, I prepare
 transcripts in Excel."* It is **not** part of Sprint 2 — the team protected the
-sprint goal — and is recorded as US07 at the top of the backlog for Sprint 3.
+sprint goal — and was recorded as US07 at the top of the backlog for Sprint 3,
+then delivered and merged as GitHub pull request **#1**.
 
 ## What does this Pull Request deliver?
 
@@ -30,12 +31,13 @@ sprint goal — and is recorded as US07 at the top of the backlog for Sprint 3.
 - The average and earned credits are repeated in the last two lines.
 - A student without grades produces a file with headers only (no exception).
 
-## Review checklist
+## Outcome
 
-- [ ] `python -m pytest -q` green (40 tests expected)
-- [ ] Reviewed by a second team member
-- [ ] Merge in Sprint 3, then task US07 → `Done`
+- [x] `python -m pytest -q` green (40 tests)
+- [x] CI workflow green on the branch and on `main`
+- [x] Merged into `main` on GitHub as **pull request #1** (14/12/2026)
+- [x] ClickUp task US07 → `Done`
 
-> This Pull Request is intentionally left **open** so that the GitHub repository
-> shows the review workflow live. Open it on GitHub, review it, merge it, then
-> `git pull` to bring the merge commit back into the local `main`.
+> The branch was pushed first, the PR opened from `feature/grades-csv-export`
+> into `main`, and merged with a merge commit after the CI run. The merge commit
+> was then pulled back into the local `main` (see `GITHUB_SETUP.md` §6).

@@ -91,6 +91,22 @@ estimate in story points (Fibonacci scale).
 - Given an empty query, then the page invites the user to type at least two
   characters instead of listing everybody.
 
+## US07 — Export a grade report to CSV · **Medium** · 5 points · Sprint 3
+
+> As the **secretary**, I want to **export a student's grade report as a CSV
+> file** so that **I can prepare transcripts in a spreadsheet**.
+
+**Acceptance criteria**
+
+- Given a student with grades, when I click *Export CSV* on the report, then a
+  `text/csv` file is downloaded with one line per grade (code, title, credits,
+  semester, score, result).
+- Given several grades, then the weighted average and the earned credits are
+  repeated at the end of the file.
+- Given a student without grades, then the file contains the header only and no
+  error is raised.
+- Given the download, then the filename contains the student number.
+
 ## Traceability
 
 | Story | Priority | Points | Sprint | Git branch | Merged in |
@@ -101,3 +117,4 @@ estimate in story points (Fibonacci scale).
 | US04 | High   | 5 | Sprint 2 | `feature/view-grades`          | PR #6 |
 | US02 | Medium | 3 | Sprint 2 | `feature/edit-student`         | PR #5 |
 | US06 | Low    | 3 | Sprint 2 | `feature/student-search`       | PR #7 |
+| US07 | Medium | 5 | Sprint 3 | `feature/grades-csv-export`    | GitHub PR #1 |

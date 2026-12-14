@@ -1,10 +1,10 @@
 # Student Management System
 
 A small, complete web application that lets university staff **register students,
-manage courses, record grades, consult a student's results and search for a
-student** — the software deliverable of Practical Work 8 (*Integrated Agile
-Project Management with Git, GitHub, Scrum and ClickUp*, Mohamed Khider
-University of Biskra, 4th-year Software Engineering, 2026/2027).
+manage courses, record grades, consult a student's results, search for a student
+and export a grade report** — the software deliverable of Practical Work 8
+(*Integrated Agile Project Management with Git, GitHub, Scrum and ClickUp*,
+Mohamed Khider University of Biskra, 4th-year Software Engineering, 2026/2027).
 
 **GitHub repository:** https://github.com/barkarfiras-dot/student-management-system
 [![CI](https://github.com/barkarfiras-dot/student-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/barkarfiras-dot/student-management-system/actions/workflows/ci.yml)
@@ -23,6 +23,7 @@ University of Biskra, 4th-year Software Engineering, 2026/2027).
 | US04 | View a student's grade report | 2 | `/grades/report` (weighted average) |
 | US02 | Modify student information | 2 | `/students/<id>/edit` |
 | US06 | Search for a student | 2 | `web/search.py` · `/search` |
+| US07 | Export a grade report to CSV | 3 | `web/grades.py` · `/grades/report.csv` |
 
 Business rules enforced by the application **and** by the database schema:
 unique student number and e-mail, unique course code, scores between 0 and 20,
@@ -44,7 +45,7 @@ The SQLite schema is created automatically on first start
 ## Tests
 
 ```powershell
-python -m pytest -q        # 36 tests
+python -m pytest -q        # 40 tests
 ```
 
 The suite covers every user story: registration and its uniqueness rules, course
@@ -90,7 +91,7 @@ one Pull Request per story with almost no merge conflict.
 | Document | Content |
 | -------- | ------- |
 | [`docs/01-product-vision.md`](docs/01-product-vision.md) | Vision, users, scope, success criteria |
-| [`docs/02-user-stories.md`](docs/02-user-stories.md) | 6 stories, acceptance criteria, traceability |
+| [`docs/02-user-stories.md`](docs/02-user-stories.md) | 7 stories, acceptance criteria, traceability |
 | [`docs/03-product-backlog.md`](docs/03-product-backlog.md) | Ordered backlog, points, sprints, DoR/DoD |
 | [`docs/04-scrum-roles.md`](docs/04-scrum-roles.md) | Product Owner, Scrum Master, Developer |
 | [`docs/05-clickup-setup.md`](docs/05-clickup-setup.md) | ClickUp workspace, statuses, custom fields, import |
@@ -109,8 +110,8 @@ one Pull Request per story with almost no merge conflict.
 | 2 | 23 Nov → 6 Dec 2026 | Consult, correct and find information | 11 | `v1.0.0` accepted |
 
 **Roles (placeholders):** Student A — Product Owner · Student B — Scrum Master ·
-Student C — Developer. Replace them with the real members before publishing
-(see `GITHUB_SETUP.md`).
+Student C — Developer. `GITHUB_SETUP.md` §1 explains how to replace them with the
+real members (and rewrite the authors with a `.mailmap`).
 
 ## Git history at a glance
 
@@ -124,10 +125,10 @@ main
  ├── feature/view-grades         → PR #6 (US04)
  ├── feature/student-search      → PR #7 (US06)  → tag v1.0.0
  ├── docs/final-report           → PR #8 (sprint log, report, demo)
- └── feature/grades-csv-export   → PR #9 (open, Sprint 3)
+ └── feature/grades-csv-export   → GitHub PR #1 (US07, merged)
 ```
 
-- 23 typed commits (`feat`, `fix`, `test`, `docs`, `chore`) + 8 merge commits.
+- 29 typed commits (`feat`, `fix`, `test`, `docs`, `chore`, `ci`) + 9 merge commits (38 in total).
 - Every merge uses `--no-ff` and references its Pull Request, so
   `git log --merges --oneline` lists the accepted increments.
 - `.gitignore` keeps the database, the virtual environment and caches out of the
@@ -138,12 +139,12 @@ main
 | # | Deliverable | Status |
 | - | ----------- | ------ |
 | 1 | ClickUp project with backlog and sprints | Rebuildable from `clickup/` + `docs/05` |
-| 2 | ≥ 6 user stories | 6, with acceptance criteria |
+| 2 | ≥ 6 user stories | 7, with acceptance criteria |
 | 3 | Scrum role assignment | `docs/04` |
 | 4 | GitHub repository link | see top of this file |
-| 5 | ≥ 3 meaningful commits | 23 + 8 merges |
-| 6 | ≥ 2 branches | 9 work branches |
-| 7 | ≥ 1 Pull Request | 8 merged (documented) + 1 live (PR #9) |
+| 5 | ≥ 3 meaningful commits | 29 typed + 9 merges (38 in total) |
+| 6 | ≥ 2 branches | 10: `main` + 9 work branches |
+| 7 | ≥ 1 Pull Request | 9 merged: 8 documented sprint PRs + GitHub PR #1 (US07, CI green) |
 | 8 | Sprint demonstration | `docs/08` + `docs/screenshots/` |
 | 9 | Integration report | `docs/07` |
 | 10 | Software application | this repository |

@@ -7,7 +7,8 @@ the Git branch and Pull Request that delivered it.
 - **Workspace:** `Student Management System`
 - **Space:** `Agile Delivery`
 - **Folder:** `Sprint 1 — 09/11 → 22/11/2026` and `Sprint 2 — 23/11 → 06/12/2026`
-- **Lists:** `Product Backlog`, `Sprint 1`, `Sprint 2`
+- **Lists:** `Product Backlog`, `Sprint 1`, `Sprint 2` (US07, delivered after
+  `v1.0.0`, stays in `Product Backlog` and is linked to GitHub PR #1)
 
 ## 1. Create the workspace and the space
 
@@ -40,14 +41,14 @@ so a task can be moved without losing its state.
 | Field | Type | Used for |
 | ----- | ---- | -------- |
 | `Story Points`      | Number | Estimate (Fibonacci) |
-| `Sprint`            | Dropdown (`Sprint 1`, `Sprint 2`) | Sprint allocation |
+| `Sprint`            | Dropdown (`Sprint 1`, `Sprint 2`, `Sprint 3`) | Sprint allocation |
 | `Acceptance Criteria` | Text (long) | Testable conditions |
 | `Git Branch`        | Text | Branch that implements the item |
 | `Pull Request`      | URL | Link to the GitHub PR |
 
 Then **List settings → Import → CSV** and select
 [`clickup/backlog-import.csv`](../clickup/backlog-import.csv), mapping each CSV
-column to the field of the same name. The file already contains the six backlog
+column to the field of the same name. The file already contains the seven backlog
 items and the six sprint ceremonies, with statuses, priorities, assignees, due
 dates and story points.
 

@@ -81,7 +81,7 @@ main
  ├── feature/view-grades         → PR #6 (US04)
  ├── feature/student-search      → PR #7 (US06)   → tag v1.0.0
  ├── docs/final-report           → PR #8 (sprint log, report, demo)
- └── feature/grades-csv-export   → open PR (retrospective action, Sprint 3)
+ └── feature/grades-csv-export   → GitHub PR #1 (US07, merged + CI green)
 ```
 
 **Commit discipline**
@@ -92,7 +92,7 @@ main
 - `type` ∈ `feat`, `fix`, `test`, `docs`, `chore`, which makes the history
   readable and filterable (`git log --oneline --grep="feat(students)"`).
 - Tests are committed with — or immediately after — the feature, never "later".
-- 23 feature/documentation commits on top of 8 merge commits: the history of a
+- 29 feature/documentation commits on top of 9 merge commits: the history of a
   two-week project, not a single dump.
 
 **Technical choices that served the process**
@@ -112,9 +112,12 @@ main
 GitHub was the **integration gate**. Nothing reached `main` without a Pull
 Request, and every Pull Request was read by someone other than its author.
 
-- **Repository** `student-management-system`, collaborators added as *Write*,
-  `main` protected (no direct push, one approving review required).
-- **8 Pull Requests**, one per backlog item or documentation batch, each with a
+- **Repository** `student-management-system`; the settings the team works with are
+  reproduced in `GITHUB_SETUP.md` §4–§5: collaborators added as *Write*, `main`
+  protected (no direct push, one approving review).
+- **9 Pull Requests**: eight during the two sprints (records #01–#08) plus the
+  live one that delivered US07, which GitHub numbered **#1** because it is the
+  repository's first PR. Each has a
   description produced from `.github/pull_request_template.md`: what is
   delivered, how to test it, acceptance criteria, Definition of Done checklist.
 - **Code review with real consequences** — three examples:
@@ -177,15 +180,20 @@ repository can be audited story by story.
 
 | Indicator | Value |
 | --------- | ----- |
-| User stories delivered | 6 / 6 |
-| Story points | 29 (18 + 11) |
+| User stories delivered | 7 / 7 (the six Sprint 1–2 stories + US07 after `v1.0.0`) |
+| Story points | 29 committed (18 + 11) · 34 delivered with US07 |
 | Sprints | 2 two-week sprints, goals met |
 | Branches | 9 work branches + `main` |
-| Commits | 23 feature/documentation + 8 merges |
-| Pull Requests | 8 merged, 1 open (Sprint 3 candidate) |
-| Automated tests | 36, all green (`pytest`) |
+| Commits | 29 feature/documentation + 9 merges (38 total) |
+| Pull Requests | 9 merged (8 sprint records + GitHub PR #1) |
+| Automated tests | 40, all green (`pytest`, also on GitHub Actions) |
 | Releases | `v0.1.0-sprint1`, `v1.0.0` |
 | Lines of application code | ≈ 1 400 (Python + Jinja + CSS), plus ≈ 300 lines of tests |
+
+> **GitHub numbering.** The sprint records in `docs/pull-requests/` use the
+> project's own numbering (#01 → #09). Pull requests are numbered per
+> repository, so the live PR that delivered US07 appears as **#1** on GitHub
+> (merged 14/12/2026, CI green). Both refer to the same review workflow.
 
 ## 8. Problems encountered and lessons learned
 
@@ -193,7 +201,7 @@ repository can be audited story by story.
 | ------- | ----------- | ---------- |
 | Dependency discovered during implementation (grades needed courses) | Two idle days | Write "blocked by" in ClickUp at planning |
 | Board moved to `Testing` after the merge | Board under-reported WIP | Move the task when the PR is opened |
-| No continuous integration | Reviewer caught two regressions | GitHub Actions on every PR (next sprint) |
+| No continuous integration at the start | Reviewer caught two regressions | GitHub Actions added in Sprint 3 (`.github/workflows/ci.yml`), green on every push |
 | ClickUp is external to the repository | Board could be lost | CSV export + setup guide committed in `clickup/` |
 | Placeholder identities in commits | Author names must be real for the submission | `git config` before the first commit, or rewrite authors (see `GITHUB_SETUP.md`) |
 
@@ -207,8 +215,8 @@ Request title, and the Definition of Done is what forces the chain to its end.
 Scrum decided *what* to build and *when* it was finished, ClickUp made that plan
 visible to the whole team, Git recorded each step of the construction and GitHub
 turned individual work into reviewed, integrated increments. The result is not
-only a working Student Management System — six stories, two sprints, 36 tests,
-eight reviewed Pull Requests — but a project where **any claim can be verified**:
+only a working Student Management System — seven stories, two sprints, 40 tests,
+nine Pull Requests — but a project where **any claim can be verified**:
 open a ClickUp task, follow the branch, read the Pull Request, run the tests.
 
 ## Appendix — commands used daily

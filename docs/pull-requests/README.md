@@ -1,9 +1,11 @@
 # Pull Request records
 
-Eight Pull Requests were opened, reviewed and merged during the two sprints, and
-one is still open for Sprint 3. Each record below reproduces the description, the
-review comments and the resolution, so the review history survives even if the
-GitHub repository is not reachable (for example during an offline defence).
+Eight Pull Requests were opened, reviewed and merged during the two sprints;
+the ninth (US07, CSV export) was delivered as the live GitHub pull request **#1**
+and merged on 14/12/2026 with CI green. Each record below reproduces the
+description, the review comments and the resolution, so the review history
+survives even if the GitHub repository is not reachable (for example during an
+offline defence).
 
 | PR | Branch | Backlog item | Author | Reviewer | Merged |
 | -- | ------ | ------------ | ------ | -------- | ------ |
@@ -15,7 +17,12 @@ GitHub repository is not reachable (for example during an offline defence).
 | [#06](PR-06-view-grades.md) | `feature/view-grades` | US04 | Student A | Student C | 02/12/2026 |
 | [#07](PR-07-student-search.md) | `feature/student-search` | US06 | Student B | Student A | 05/12/2026 |
 | [#08](PR-08-final-report.md) | `docs/final-report` | — (report) | Student B | Student A | 07/12/2026 |
-| [#09](PR-09-grades-csv-export.md) | `feature/grades-csv-export` | US07 | Student C | — | **open** |
+| [#09](PR-09-grades-csv-export.md) | `feature/grades-csv-export` | US07 | Student C | — | 14/12/2026 (GitHub #1) |
+
+> **Numbering.** These records use the project's own numbering (#01 → #09). On
+> GitHub, pull requests are numbered per repository, so the live PR that
+> delivered US07 is **pull request #1**; it was created and merged on
+> 14/12/2026 with the CI workflow green (40 tests).
 
 Merge commits on `main` follow the GitHub convention:
 

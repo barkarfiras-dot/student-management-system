@@ -148,7 +148,8 @@ US01 (done), US06 depends on US01 (done) — no cross-branch blocking this time.
 **Feedback:** the Product Owner asked for a CSV export of a grade report to
 prepare transcripts. It is recorded as US07 in the backlog and an
 implementation branch is already pushed for review (`feature/grades-csv-export`),
-as the first candidate of a Sprint 3.
+as the first candidate of a Sprint 3. *(Update 14/12/2026: opened as GitHub pull
+request #1, reviewed with CI green and merged.)*
 
 ### Sprint Retrospective — 6 December 2026, 15:00 (30 min)
 

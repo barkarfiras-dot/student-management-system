@@ -90,6 +90,11 @@ Open in advance:
 2. The report lists every course; the cards show **weighted average 15.11 / 20**,
    2 grades, **9 of 9 credits earned**.
 3. Select a student without grades → explicit empty state.
+4. Click **Download CSV** → the report opens in Excel/Notepad, one line per grade
+   plus the average and the credits.
+
+> "US07 came out of the Sprint 2 Review — the Product Owner wanted transcripts in
+> Excel. It is the branch behind GitHub PR #1, merged with CI green."
 
 > "The average is weighted by credits, not the arithmetic mean — the reviewer
 > insisted, correctly."
@@ -120,9 +125,10 @@ Open in advance:
 1. **Branches**: nine work branches, one per story, all merged into `main`.
 2. **Commits**: `feat(students): …`, `test(grades): …`, `docs(clickup): …` —
    typed, scoped, and each one explains why.
-3. **Pull Requests**: eight merged PRs, one open (CSV export, Sprint 3). Open
-   PR #2 and read the review comment about the duplicate check; show the fix
-   commit it produced.
+3. **Pull Requests**: nine merged PRs — the eight sprint records plus the live
+   one (GitHub PR #1, CSV export). Read the review thread of PR #02 in
+   `docs/pull-requests/`, then open PR #1 on GitHub to see the merge commit and
+   the green CI run.
 4. **Tags**: `v0.1.0-sprint1` and `v1.0.0` mark the two accepted increments.
 5. `git log --graph --oneline` on the terminal for the sprint structure.
 
@@ -130,8 +136,8 @@ Open in advance:
 
 ### 7:45 — Close (15 s)
 
-> "Twenty-three commits, eight reviewed Pull Requests, thirty-six passing tests,
-> six stories accepted. The Sprint goal is met, and everything I claimed in this
+> "Thirty-eight commits, nine Pull Requests, forty passing tests, seven stories
+> delivered. The Sprint goal is met, and everything I claimed in this
 > demonstration can be checked in the repository."
 
 ---
@@ -144,4 +150,4 @@ Open in advance:
 | What stops someone pushing to `main`? | The protected branch + the team rule written in `docs/04-scrum-roles.md`. |
 | Why `--no-ff` merges? | The history keeps one merge commit per story, so the Sprint Review can be audited branch by branch. |
 | How do you know a story is really finished? | Definition of Done: merged PR + green tests + acceptance criteria demonstrated + ClickUp task in `Done`. |
-| What would you do differently? | CI on every push, real team identities in commits, and the "blocked by" field written at planning. |
+| What would you do differently? | Real team identities in the commits from the first day, branch protection set up before the first PR, and the "blocked by" field written at planning. |

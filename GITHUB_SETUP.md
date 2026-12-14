@@ -75,13 +75,14 @@ university e-mail addresses of the other two members (role **Write**).
 - [x] Require a pull request before merging
 - [x] Require approvals: **1**
 - [x] Dismiss stale approvals when new commits are pushed
-- [x] Require status checks to pass (once the CI workflow of Sprint 3 exists)
+- [x] Require status checks to pass — select the `pytest` job of the **CI**
+  workflow (it exists since Sprint 3, see `.github/workflows/ci.yml`)
 
 This makes the rule "nobody pushes to `main`" enforceable instead of a promise.
 
-## 6. Get a real Pull Request on GitHub
+## 6. Pull Requests on GitHub
 
-### Why PRs #1 → #8 cannot be reopened
+### Why the eight sprint PRs cannot be reopened
 
 The eight Pull Requests of the two sprints were **merged locally** with GitHub's
 `--no-ff` convention (`Merge pull request #4 from feature/grade-management`).
@@ -89,33 +90,40 @@ Their history, description and review threads are preserved in
 `docs/pull-requests/`. GitHub cannot display a PR for a branch whose commits are
 already in `main` — it would answer *"There isn't anything to compare"*.
 
-The **live** PR is therefore the branch that is deliberately left unmerged.
+That is why the US07 branch was deliberately left unmerged and pushed as a live
+Pull Request.
 
-### Create PR #09 (5 min, this is the one the teacher will see)
+### ✅ Done — the live Pull Request is merged
 
-```powershell
-git push -u origin feature/grades-csv-export
-```
+**GitHub pull request #1** (base `main` ← `feature/grades-csv-export`,
+`feat(grades): export a grade report to CSV (US07)`) was created and merged on
+**14/12/2026**, merge commit `0199d02`. The CI workflow ran on the branch and on
+`main`: both green, 40 tests.
 
-1. Open `https://github.com/barkarfiras-dot/student-management-system` →
+> Pull requests are numbered per repository, so the live PR is **#1** on GitHub
+> while the sprint records use the project's own numbering (#01 → #08).
+
+The procedure below stays valid for any future Pull Request (Sprint 3, US07
+follow-ups, CI improvements).
+
+### Procedure for a new Pull Request
+
+1. Push the branch: `git push -u origin feature/xxx`.
+2. Open `https://github.com/barkarfiras-dot/student-management-system` →
    **Compare & pull request** (the banner appears after the push).
-2. Title: `feat(grades): export a grade report to CSV (US07)`
-3. Base `main` ← compare `feature/grades-csv-export`. The description is already
-   written in `docs/pull-requests/PR-09-grades-csv-export.md` — paste it.
-4. **Create pull request** → **Files changed** → leave a review comment
-   (for example: *"please escape the course title quotes in the CSV"*) →
-   **Review changes → Request changes**.
-5. Fix or comment, then **Approve → Squash and merge** (or *Merge pull request*).
-6. Bring the merge back locally:
+3. Title in the `type(scope): summary` format; body from
+   `.github/pull_request_template.md` or the matching record in
+   `docs/pull-requests/`.
+4. **Create pull request** → **Files changed** → leave a review comment →
+   **Review changes** → *Request changes* or *Approve*.
+5. **Merge pull request** (merge commit, not squash, to keep the sprint graph),
+   then bring the merge back locally:
 
 ```powershell
 git checkout main
 git pull
 python -m pytest -q        # 40 tests
 ```
-
-You now have a genuine reviewed Pull Request, visible in the GitHub UI, with a
-review thread and a merge commit — exactly what the assignment asks for.
 
 > If your teacher wants **several** visible PRs, repeat the operation with a
 > second small branch created from `main`, for example
@@ -135,17 +143,17 @@ On the repository home page, **About** (gear icon):
 | # | Deliverable | Where to find it |
 | - | ----------- | ---------------- |
 | 1 | ClickUp project (backlog + sprints) | ClickUp workspace `Student Management System`; rebuild with `clickup/backlog-import.csv` and `docs/05-clickup-setup.md` |
-| 2 | ≥ 6 user stories | `docs/02-user-stories.md` (US01 → US06) |
+| 2 | ≥ 6 user stories | `docs/02-user-stories.md` (6 sprint stories + US07) |
 | 3 | Scrum roles | `docs/04-scrum-roles.md` |
 | 4 | GitHub repository link | this page, section 2 → paste the URL in the submission and in the README |
-| 5 | ≥ 3 meaningful commits | 23 typed commits + 8 merge commits (`git log --oneline`) |
-| 6 | ≥ 2 branches | 9 work branches (see section 3) |
-| 7 | ≥ 1 Pull Request | PR #09 live on GitHub + 8 documented in `docs/pull-requests/` |
+| 5 | ≥ 3 meaningful commits | 29 typed commits + 9 merge commits (`git log --oneline`) |
+| 6 | ≥ 2 branches | 10 branches: `main` + 9 work branches (see section 3) |
+| 7 | ≥ 1 Pull Request | GitHub PR #1 merged (CI green) + 8 sprint records in `docs/pull-requests/` |
 | 8 | Sprint demonstration | `docs/08-demonstration.md` + `docs/screenshots/` |
 | 9 | Integration report | `docs/07-integration-report.md` |
 | 10 | Software application | `python run.py` → <http://127.0.0.1:5000> |
 
-After pushing, replace the placeholder in `README.md`:
+The repository URL is already written in `README.md` (line 9):
 
 ```markdown
 **GitHub repository:** https://github.com/barkarfiras-dot/student-management-system
