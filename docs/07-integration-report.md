@@ -185,7 +185,7 @@ repository can be audited story by story.
 | Pull Requests | 8 merged, 1 open (Sprint 3 candidate) |
 | Automated tests | 36, all green (`pytest`) |
 | Releases | `v0.1.0-sprint1`, `v1.0.0` |
-| Lines of application code | ≈ 700 (Python + Jinja + CSS) |
+| Lines of application code | ≈ 1 400 (Python + Jinja + CSS), plus ≈ 300 lines of tests |
 
 ## 8. Problems encountered and lessons learned
 

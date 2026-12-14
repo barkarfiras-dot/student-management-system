@@ -32,7 +32,7 @@ sprint goal — and is recorded as US07 at the top of the backlog for Sprint 3.
 
 ## Review checklist
 
-- [ ] `python -m pytest -q` green (39 tests expected)
+- [ ] `python -m pytest -q` green (40 tests expected)
 - [ ] Reviewed by a second team member
 - [ ] Merge in Sprint 3, then task US07 → `Done`
 

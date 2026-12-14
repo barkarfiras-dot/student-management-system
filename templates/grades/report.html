@@ -32,7 +32,12 @@
 <section class="panel">
   <div class="panel-head">
     <h2>{{ student.first_name }} {{ student.last_name }} — <span class="mono">{{ student.student_number }}</span></h2>
-    <a class="link" href="{{ url_for('students.detail', student_id=student.id) }}">Student file</a>
+    <div>
+      {% if rows %}
+      <a class="btn btn-primary btn-small" href="{{ url_for('grades.report_csv', student_id=student.id) }}">Download CSV</a>
+      {% endif %}
+      <a class="link" href="{{ url_for('students.detail', student_id=student.id) }}">Student file</a>
+    </div>
   </div>
 
   {% if rows %}

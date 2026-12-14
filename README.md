@@ -6,8 +6,10 @@ student** — the software deliverable of Practical Work 8 (*Integrated Agile
 Project Management with Git, GitHub, Scrum and ClickUp*, Mohamed Khider
 University of Biskra, 4th-year Software Engineering, 2026/2027).
 
-**GitHub repository:** `https://github.com/<account>/student-management-system`
-— replace this placeholder after publishing, see [`GITHUB_SETUP.md`](GITHUB_SETUP.md).
+**GitHub repository:** https://github.com/barkarfiras-dot/student-management-system
+[![CI](https://github.com/barkarfiras-dot/student-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/barkarfiras-dot/student-management-system/actions/workflows/ci.yml)
+— the practical-work deliverables are listed at the bottom of this page; see
+[`GITHUB_SETUP.md`](GITHUB_SETUP.md) to publish and verify.
 
 ![Dashboard](docs/screenshots/01-dashboard.png)
 
